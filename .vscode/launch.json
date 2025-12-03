@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug demo1",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${workspaceFolder}/demo1.go",
+      "env": {
+        "GO_ENV": "local"
+      },
+      "args": []
+    },
+    {
+      "name": "Debug demo2",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${workspaceFolder}/demo2.go",
+      "env": {
+        "GO_ENV": "local"
+      },
+      "args": []
+    }
+  ]
+}
