@@ -1,0 +1,121 @@
+
+{
+	"CustomerProfile_v1.0": {
+		"source_api": "CustomerProfile_v1.0",
+		"target_api": "CustomerCRM_v2.0",
+		"rules": {
+			"ID":      "CustomerID",
+			"Name":    "CustomerFullName",
+			"Address": "CustomerLocation"
+		}
+	},
+	"CustomerProfile_v1.1": {
+		"source_api": "CustomerProfile_v1.1",
+		"target_api": "CustomerCRM_v2.0",
+		"rules": {
+			"customer_id": "CustomerID",
+			"full_name":   "CustomerFullName",
+			"location":    "CustomerLocation",
+			"country":     "CustomerCountry"
+		}
+	},
+	"CustomerProfile_v2.0": {
+		"source_api": "CustomerProfile_v2.0",
+		"target_api": "CustomerCRM_v3.0",
+		"rules": {
+			"Name": {
+				"FirstName": "first",
+				"LastName":  "last"
+			},
+			"Email": "CustomerEmail",
+			"Phone": "CustomerPhone"
+		}
+	},
+	"UserProfile_v1.0": {
+		"source_api": "UserProfile_v1.0",
+		"target_api": "UserCRM_v1.0",
+		"rules": {
+			"first_name": "firstName",
+			"last_name":  "lastName",
+			"email":      "emailAddress"
+		}
+	},
+	"FlatFile_v1.0": {
+		"source_api": "FlatFile_v1.0",
+		"target_api": "InventoryAPI_v1.0",
+		"rules": {
+			"sku":       "inventory_id",
+			"item_name": "product_name",
+			"quantity":  "item_count",
+			"category":  "product_category",
+			"type":      "product_type",
+			"material":  "product_material",
+			"warehouse_location": "storage_location",
+			"supplier":  "vendor_name",
+			"cost":      "unit_cost",
+			"reorder_level": "min_stock_threshold"
+		}
+	},
+	"Order_v1.0": {
+		"source_api": "Order_v1.0",
+		"target_api": "Billing_v2.0",
+		"rules": {
+			"order_id": "orderId",
+			"total_price": {
+				"op":     "toInt",
+				"target": "totalPriceInCents"
+			},
+			"order_date": {
+				"op":           "formatDate",
+				"sourceFormat": "2006-01-02T15:04:05Z",
+				"targetFormat": "2006-01-02",
+				"target":       "billDate"
+			},
+			"items": "lineItems"
+		}
+	},
+	"Contact_v1.0": {
+		"source_api": "Contact_v1.0",
+		"target_api": "CustomerService_v1.0",
+		"rules": {
+			"name":  "name",
+			"phone": {
+				"op":     "formatPhoneNumber",
+				"target": "formattedPhone"
+			}
+		}
+	},
+	"ProductCatalog_v1.0": {
+		"source_api": "ProductCatalog_v1.0",
+		"target_api": "InventoryCSV_v1.0",
+		"rules": {
+			"product_id": "sku",
+			"product_name": "item_name",
+			"stock_quantity": {
+				"op": "toInt",
+				"target": "quantity"
+			},
+			"unit_price": {
+				"op": "centsToFloat",
+				"target": "price"
+			},
+			"category": "product_category"
+		}
+	},
+	"B2BCustomer_v1.0": {
+		"source_api": "B2BCustomer_v1.0",
+		"target_api": "CustomerCSV_v1.0",
+		"rules": {
+			"customer_id": {
+				"op": "duplicateToFields",
+				"targets": ["CustomerID", "ProspectID"]
+			},
+			"company_name": "CompanyName",
+			"contact_person": "ContactPerson",
+			"email": "Email",
+			"phone": "Phone",
+			"industry": "Industry",
+			"company_size": "CompanySize"
+		}
+	}
+}
